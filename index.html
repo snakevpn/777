@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>777BigWin Panel</title> 
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #000;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      display: block;
+      z-index: 1;
+    }
+
+    #vipPanel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 6px;
+      background: #fff; 
+      border-bottom: 2px solid #00ff00;
+      box-shadow: 0 2px 12px rgba(0, 255, 0, 0.3);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 10000;
+      font-family: 'Segoe UI', sans-serif;
+      box-sizing: border-box;
+    }
+
+    #vipPanel span {
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      padding: 0 2px;
+    }
+
+    .period-label, .timer-label, .ai-label {
+      font-size: 11px;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .period-value, .timer-value, .ai-value {
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: -1px;
+    }
+
+    .period-label { color: #00008b; } /* Deep Blue */
+    .timer-label { color: #000; } /* Black */
+    .ai-label { color: #008000; } /* Green */
+    
+    .period-value { color: #8b0000; } /* Dark Red for Period number */
+    .timer-value { color: #8b0000; } /* Dark Red for Timer number */
+    .ai-value {
+      color: #ff0000; /* Red for AI value */
+      text-shadow: 0 0 4px #ff0000;
+    }
+  </style> 
+</head>
+<body>
+  <iframe id="mainFrame" src="https://www.bigwingame.cc/#/register?invitationCode=52715563209"></iframe> 
+
+  <div id="vipPanel"> 
+    <span class="period-label">Period: <span id="period1m" class="period-value">20250905100010018</span></span> 
+    <span class="timer-label">Next: <span id="timer1m" class="timer-value">00:30</span></span> 
+    <span class="ai-label">777BigWin: <span id="randomWord" class="ai-value">အနီ</span></span> 
+  </div> 
+
+  <script>
+    const randomWordEl = document.getElementById('randomWord');
+    const words = ['အနီ', 'အစိမ်း'];
+
+    function updateData() {
+      const now = new Date();
+      const seconds = now.getUTCSeconds();
+      
+      const remainingSeconds = 30 - (seconds % 30);
+
+      if (seconds % 30 === 0) {
+        randomWordEl.textContent = words[Math.floor(Math.random() * words.length)];
+      }
+
+      const year = now.getUTCFullYear();
+      const month = String(now.getUTCMonth() + 1).padStart(2, '0');
+      const day = String(now.getUTCDate()).padStart(2, '0');
+      const dateStr = `${year}${month}${day}`;
+      const minutes = now.getUTCMinutes();
+      const hours = now.getUTCHours();
+      const totalMinutes = hours * 60 + minutes;
+
+      const periodNumber = dateStr + '1000' + String(10001 + totalMinutes);
+      document.getElementById('period1m').textContent = periodNumber;
+
+      document.getElementById('timer1m').textContent = 
+        `00:${String(remainingSeconds).padStart(2, '0')}`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateData();
+      setInterval(updateData, 1000);
+    });
+  </script>
+</body>
+</html>
